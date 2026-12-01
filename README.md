@@ -20,6 +20,11 @@ Deadline: **11 January 2027, 23:59 AoE**.
 ├── manuscript_plan.md              # abstract-to-full-text sentence mapping
 ├── team_invitation_and_roles.md    # invitation messages + 3/4/5-person splits + timeline
 ├── data_integrity_report.md        # READ FIRST: data-authenticity findings
+├── data/                           # RAW SUMO INPUTS (41 MB, self-contained)
+│   ├── net/                        # 4 road networks (full OSM + 610-edge curated twin)
+│   ├── raw/                        # source OSM extract (.osm.gz)
+│   ├── rou/                        # 15 scenarios: .rou.xml + _raw.trips.xml
+│   └── result/202611/              # 15 tripinfo CSVs + 24 sumocfg + vehroute truth
 ├── analyze_experiments.py          # 15-scenario SUMO tripinfo analysis + correlations
 ├── plot_figures.py                 # reproduce demand-response figures
 ├── reconstruct_field.py            # REAL reconstruction experiment (replaces schematic fig1)
@@ -73,30 +78,42 @@ are not available. This is stated explicitly in the manuscript. See
 Verified interpreter: `E:/python3146/python.exe` (pandas 3.x, numpy 2.5, scipy 1.18, matplotlib 3.11).
 The system Python lacks pandas; Python 3.12 has a numpy/scipy binary conflict.
 
-```bash
-# 15-scenario analysis and figures (needs E:/Sumo/result/202611)
-python analyze_experiments.py --data-dir E:/Sumo/result/202611
-python plot_figures.py --data-dir E:/Sumo/result/202611
+All raw SUMO inputs are included in `data/`, so a fresh clone is self-contained
+(no dependency on the original author's `E:/Sumo` tree). Paths below are relative
+to the repository root.
 
-# Real reconstruction experiment (needs SUMO vehroute output)
+```bash
+# 15-scenario analysis and figures
+python analyze_experiments.py --data-dir data/result/202611
+python plot_figures.py --data-dir data/result/202611
+
+# Real reconstruction experiment (uses the committed vehroute ground truth)
 python reconstruct_field.py \
-  --net E:/Sumo/data/net/nc_drivable_tls.net.xml \
-  --vehroute E:/Sumo/result/202611/vehroute/vehroute_dur3600_p20.xml \
+  --net data/net/nc_drivable_tls.net.xml \
+  --vehroute data/result/202611/vehroute/vehroute_dur3600_p20.xml \
   --out-dir output/reconstruction
 
 # Abstract word count
 python check_abstract.py
 ```
 
-To regenerate the vehroute ground truth (SUMO 1.28, installed at
-`C:/Program Files (x86)/SUMO/bin/sumo`):
+To regenerate the vehroute ground truth yourself (SUMO 1.28; installed at
+`C:/Program Files (x86)/SUMO/bin/sumo` on the author's machine):
 
 ```bash
-sumo --net-file E:/Sumo/data/net/nc_drivable_tls.net.xml \
-     --route-files E:/Sumo/data/rou/nc_changbei_dur3600_p20.rou.xml \
+sumo --net-file data/net/nc_drivable_tls.net.xml \
+     --route-files data/rou/nc_changbei_dur3600_p20.rou.xml \
      --begin 0 --end 4600 \
      --vehroute-output vehroute_dur3600_p20.xml \
      --vehroute-output.exit-times true
+```
+
+To regenerate a route file from raw trips (duarouter):
+
+```bash
+duarouter --net-file data/net/nc_changbei-20261104194137.net.xml \
+          --route-files data/rou/nc_changbei_dur3600_p20_raw.trips.xml \
+          --output-file nc_changbei_dur3600_p20.rou.xml
 ```
 
 ### LaTeX

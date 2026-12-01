@@ -1,0 +1,13 @@
+<configuration>
+    <input>
+        <net-file value="E:\Sumo\data\net\nc_changbei-20261104194137.net.xml" />
+        <route-files value="E:\Sumo\data\rou\nc_changbei_dur1800_p300.rou.xml" />
+    </input>
+    <time>
+        <begin value="0" />
+        <end value="2800" />
+    </time>
+    <output>
+        <tripinfo-output value="E:\Sumo\result\202610\tripinfo_dur1800_p300.xml" />
+    </output>
+</configuration>
