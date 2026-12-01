@@ -47,9 +47,16 @@ Deadline: **11 January 2027, 23:59 AoE**.
     │   └── ground_truth_edges.csv      # per-edge tau_free / tau_true / class
     └── reconstruction_15/          # 15-scenario m=200 summary
         ├── scenario_summary_m200.csv   # full table, all methods + std
-        ├── m200_table.{md,tex}         # ready-to-paste summary table
+        ├── m200_results.xlsx           # FORMATTED Excel: all 15 scenarios, 3 sheets
+        ├── m200_table.{md,tex}         # ready-to-paste summary table (IEEEtran)
+        ├── m200_table_standalone.{tex,pdf}  # table exported as a standalone 1-page PDF
         └── m200_heatmap.{png,pdf}      # MAPE / ERR20 heatmaps
 ```
+
+`discussion_paragraph.tex` is a paste-ready LaTeX discussion of the three
+cross-scenario findings; it is already included in `latex/full_paper.tex`
+(Section IV, "Cross-Scenario Behavior") together with `latex/m200_table.tex`.
+Regenerate the workbook with `python export_m200_excel.py`.
 
 ---
 

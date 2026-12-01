@@ -1,0 +1,11 @@
+% Standalone wrapper to export the m=200 table as a clean PDF.
+% Build: xelatex m200_table_standalone.tex  (run twice)
+\documentclass{article}
+\usepackage{booktabs}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[margin=0.8in]{geometry}
+\setlength{\parindent}{0pt}
+\begin{document}
+\input{m200_table}
+\end{document}
