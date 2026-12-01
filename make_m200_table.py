@@ -69,8 +69,8 @@ def main() -> int:
         r"Values are mean $\pm$ standard deviation over 10 seeds (\%). "
         r"Superscript $^*$ marks scenarios sampled with replacement (<200 vehicles).}",
         r"\label{tab:m200}",
-        r"\footnotesize",
-        r"\setlength{\tabcolsep}{2pt}",
+        r"\scriptsize",
+        r"\setlength{\tabcolsep}{1pt}",
         r"\begin{tabular}{@{}lccc@{}}",
         r"\toprule",
         r"Scenario & ZeroFill MAPE & ClassPrior MAPE & Proposed MAPE / ERR20 \\",
@@ -78,8 +78,10 @@ def main() -> int:
     ]
     for r in rows:
         star = r"$^*$" if r["with_replacement"] == "True" else ""
+        # Escape '_' in scenario IDs (e.g. dur1800_p20) for LaTeX math-mode safety.
+        scenario = r["scenario"].replace("_", r"\_")
         tex.append(
-            f"{r['scenario']}{star} & {fmt_cell(r, 'zerofill', 'mape')} & "
+            f"{scenario}{star} & {fmt_cell(r, 'zerofill', 'mape')} & "
             f"{fmt_cell(r, 'classprior', 'mape')} & "
             f"{fmt_cell(r, 'proposed', 'mape')} / {fmt_cell(r, 'proposed', 'err20')} \\\\"
         )
