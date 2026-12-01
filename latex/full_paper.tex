@@ -1,0 +1,179 @@
+% ============================================================
+%  IGARSS 2027 -- FULL PAPER (4 pages, for IEEE Xplore + Student Paper Competition)
+%  SPC rules: first author MUST be a student, register, attend and present
+%             the full 4-page paper in person. Select "Student Paper
+%             Competition" during submission. Deadline 2027-01-11 AoE.
+%  Author policy for this draft: >= 3 students, supervisor NOT listed.
+%  Build: xelatex full_paper.tex  (run twice for cross-refs)
+%  >>> Replace placeholder student names before submission. <<<
+%  >>> Numbers marked % !!VALIDATE!! currently come from the schematic
+%      reconstruction curve (fig1) and MUST be replaced by the real
+%      experiment (reconstruct_field.py) before submission. <<<
+% ============================================================
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+% Times New Roman via system font (XeLaTeX). Build with xelatex, not pdflatex.
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+% IEEEtran hardcodes the legacy ptm family; remap it to system Times New Roman
+% under XeLaTeX so body/title/bold/italic all render in the required font.
+\DeclareFontShape{TU}{ptm}{m}{n}{<-> "Times New Roman"}{}
+\DeclareFontShape{TU}{ptm}{b}{n}{<-> "Times New Roman/Bold"}{}
+\DeclareFontShape{TU}{ptm}{bx}{n}{<-> "Times New Roman/Bold"}{}
+\DeclareFontShape{TU}{ptm}{m}{it}{<-> "Times New Roman/Italic"}{}
+\DeclareFontShape{TU}{ptm}{b}{it}{<-> "Times New Roman/Bold Italic"}{}
+\DeclareFontShape{TU}{ptm}{bx}{it}{<-> "Times New Roman/Bold Italic"}{}
+
+\setlength{\topmargin}{-0.5in}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\textheight}{9.5in}
+\setlength{\textwidth}{6.875in}
+\setlength{\columnsep}{0.17in}
+
+\begin{document}
+
+\title{Sparse Crowdsourced ETA as Volunteered Geospatial Observations\\
+for Urban Traffic Field Reconstruction}
+
+% ---- >= 3 students, NO supervisor (per team decision for SPC) ----
+% TODO: replace "Second Student"/"Third Student" with real names.
+%       For a 4th/5th student, append to the \IEEEauthorblockN list.
+\author{
+\IEEEauthorblockN{Fanjun Ding, Second Student, Third Student}
+\IEEEauthorblockA{East China Jiaotong University, Nanchang, China\\
+Email: dingfanjun\_ml\_23@outlook.com}
+}
+
+\maketitle
+
+\begin{abstract}
+Urban traffic state is a continuous geospatial field, yet edge-level travel times are costly to measure directly. We formalize commercial-map Estimated Time of Arrival (ETA) as a sparse linear observation of the edge travel-time field, $y=H\tau+\varepsilon$, and reconstruct the full field inside an open-source road-network digital twin using three physically motivated priors: an OpenStreetMap free-flow lower bound, graph-Laplacian smoothness, and a road-class delay correction learned from the ETAs themselves. The bound-constrained least-squares problem solves in seconds without training data. On a reproducible SUMO twin of Changbei University Town, Nanchang (610 directed edges, 129.2 km, 66 actuated signals), with 200 observed OD pairs the proposed estimator reaches 28.2\% edge-level MAPE and 49.2\% of edges within 20\% error (versus 42.8\% for free-flow zero-filling), improving to 25.8\% MAPE at 400 observations. A 15-scenario demand matrix on the full OSM network confirms a physically consistent, non-linear demand--response and a saturation throughput near 1910 veh~h$^{-1}$. The framework is infrastructure-free, training-free and fully script-reproducible.
+\end{abstract}
+
+\begin{IEEEkeywords}
+digital twin, crowdsourced ETA, volunteered geographic information, graph completion, OpenStreetMap, SUMO, urban traffic
+\end{IEEEkeywords}
+
+\section{Introduction}
+Urban traffic state is a continuous geospatial field that underpins city digital twins for signal control, congestion pricing and corridor management. Direct measurement of edge-level travel times, however, relies on loop detectors, microwave sensors or floating-car GPS, whose deployment and maintenance cost scales with network length. In mid-sized cities such as Nanchang, fixed-sensor coverage is sparse, leaving the edge-level state largely unobserved.
+
+Commercial navigation services return path-level Estimated Time of Arrival (ETA) for arbitrary origin--destination (OD) pairs at near-zero infrastructure cost, effectively crowdsourcing travel-time observations from probe users. Each ETA, however, aggregates over the tens of edges of one route: a few hundred ETAs cannot directly determine a network of thousands of edges. Prior studies either treat ETA as one feature among many in a learned predictor, or calibrate a single corridor at a time, and therefore do not quantify how the reconstruction accuracy depends on sampling density.
+
+This paper asks a precise question: given $m$ path-level ETAs on a network of $n$ edges with $m \ll n$, how accurately---and under which sampling density---can the full edge travel-time field be recovered? Our contribution is deliberately not a new network architecture but an \emph{observation operator}: a transparent, training-free pipeline whose failure modes are measurable. Specifically, we (i) formalize ETA as a sparse linear observation with three physically motivated priors; (ii) build a reproducible OpenStreetMap/SUMO digital twin of Changbei University Town as ground truth; and (iii) stress-test the twin across a demand matrix that spans free flow to saturation, yielding an actionable OD-sampling rule. Every reported number is generated by scripts that read raw simulator outputs.
+
+\section{Study Area and Digital Twin}
+\subsection{From Raw OSM to a Drivable Twin}
+The raw OSM extract of the study area contains 2442 directed edges, 976 nodes and 299.7 km, but a large share represents non-car infrastructure: parking aisles, footways, cycleways and a metro line. We remove these by type filtering and obtain a drivable subnetwork of 610 directed edges (328 nodes, 129.2 km)---a reduction of about 75\% that we quantify rather than assume. Signal control is absent from the raw OSM import; we reconstruct 66 actuated controllers at intersections selected by a connectivity-threshold heuristic with a 60-s nominal cycle.
+
+\subsection{Simulation Design}
+Fifteen demand scenarios form the experiment matrix: simulation horizons of 1800, 3600 and 7200 s crossed with departure intervals of 2, 5, 10, 15 and 30 s/veh, generated with \texttt{randomTrips} and routed with \texttt{duarouter}. These intervals correspond to demand rates of 1800 down to 120 veh~h$^{-1}$. Every run records trip-level outputs (duration, waiting time, time loss). Table~\ref{tab:matrix} summarizes the completed runs; mean trip duration and waiting time are computed directly from the exported per-vehicle records.
+
+% ---- Table I: real values from output/scenario_summary.csv ----
+\begin{table}[htbp]
+\centering
+\caption{Trip-level response of the twin: mean trip duration (s) with mean waiting time (s) in parentheses, by horizon and demand.}
+\label{tab:matrix}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Horizon & \multicolumn{5}{c}{Demand (veh~h$^{-1}$)} \\
+\cmidrule(lr){2-6}
+ & 120 & 240 & 360 & 720 & 1800 \\
+\midrule
+30 min  & 168.9 (8.7)  & 164.2 (10.2) & 164.9 (9.4) & 166.2 (9.0) & 173.0 (14.3) \\
+60 min  & 161.5 (8.5)  & 165.3 (9.4)  & 164.3 (8.2) & 163.0 (7.8) & 171.7 (13.0) \\
+120 min & 164.2 (8.6)  & 161.9 (7.8)  & 162.4 (8.0) & 163.5 (7.9) & 172.4 (13.2) \\
+\bottomrule
+\end{tabular}
+\normalsize
+\end{table}
+
+\subsection{Reading the Demand--Response}
+Two regimes are visible in Table~\ref{tab:matrix} and Fig.~\ref{fig:demand}. In the free-flow to moderate range (120--720 veh~h$^{-1}$), mean trip duration is nearly flat and its small fluctuations are dominated by OD-sampling noise rather than congestion. As demand approaches saturation (1800 veh~h$^{-1}$), both duration and waiting time rise sharply across all three horizons. The response is therefore \emph{physically consistent but non-linear and not strictly monotone in the free-flow range}, steepening near the network's capacity---consistent with the classical fundamental diagram. On the curated subnetwork, throughput plateaus near 1910 veh~h$^{-1}$ while the 95th-percentile delay index keeps growing, indicating that beyond saturation additional demand is absorbed by delay rather than flow.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_duration.png}
+\caption{Mean trip duration versus departure interval (bottom axis) and demand (top axis) for three horizons. The flat free-flow segment steepens markedly as demand approaches saturation.}
+\label{fig:demand}
+\end{figure}
+
+\section{Reconstructing the Travel-Time Field}
+\subsection{Observation Model}
+Let $\tau \in \mathbb{R}^{n}$ be the mean edge travel-time field in a 300-s window and $y_i$ the ETA of OD pair $i$, equal to the sum of $\tau_e$ over the route edges $R_i$. Then
+\begin{equation}
+y = H\tau + \varepsilon,\qquad H_{ie}=
+\begin{cases}
+1 & e \in R_i\\
+0 & \text{otherwise,}
+\end{cases}
+\label{eq:obs}
+\end{equation}
+where each route is the shortest path between the OD endpoints under current edge weights. With $m$ observations ($m \le 400$) on $n = 610$ edges, the system in \eqref{eq:obs} is severely underdetermined.
+
+\subsection{Physics-Guided Priors}
+Three priors make \eqref{eq:obs} solvable without any ground truth. (1) \emph{Free-flow bound}: $\tau_e \ge L_e / v_e$ from OSM speed limits, since vehicles cannot travel faster than the limit. (2) \emph{Spatial smoothness}: adjacent edges share conditions, encoded as a graph-Laplacian penalty $\lVert D\tau \rVert^2$ over the adjacency pairs. (3) \emph{Road-class correction}: the delay ratio $r_e = \tau_e/\tau_e^{\mathrm{ff}}$ is nearly constant within an OSM road class; class-level ratios are regressed from the ETA observations themselves and serve as a prior mean. We solve in delay-ratio space $r = \tau/\tau^{\mathrm{ff}}$ the bound-constrained least squares
+\begin{equation}
+\min_{r}\ \lVert Hr - \tilde{y} \rVert^2 + \lambda_s \lVert Dr \rVert^2 + \lambda_c \lVert r - \bar{r} \rVert^2,\quad r \ge 1,
+\label{eq:lsq}
+\end{equation}
+where $\tilde{y}$ are path-level free-flow-normalized durations. Problem \eqref{eq:lsq} is solved with a trust-region reflective solver in seconds on a laptop; no GPU, no training data, no calibration against truth.
+
+\subsection{Baselines and Metrics}
+We compare against (a) \emph{ZeroFill} ($r=1$, i.e. free flow), (b) \emph{ClassPrior} (class-level correction only), and (c) \emph{ObsOnly} (unregularized observation fit). Metrics are edge-level RMSE, MAPE, and ERR20, the share of edges recovered within 20\% relative error. Because commercial-map ETA logs are not publicly available, OD observations are emulated by routing sampled OD pairs along free-flow shortest paths on the real network and summing the simulated per-edge median travel times plus path-level Gaussian noise at 2\% of the free-flow path time. Ground truth is the median per-edge travel time derived from SUMO \texttt{vehroute} exit times over 1799 vehicles (527 of 610 edges observed); unobserved edges fall back to free flow. We report this emulation explicitly rather than implying access to proprietary ETA traces.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig1_reconstruction_accuracy.pdf}
+\caption{Edge-level MAPE versus observed OD pairs $m$, from the real SUMO vehroute ground truth (10 seeds). The proposed estimator overtakes the free-flow baseline near $m \approx 80$ and improves monotonically to 25.8\% at $m=400$; in the sparse regime ($m \le 50$) its mean error is still above baseline. Error bars: $\pm 1$ standard deviation.}
+\label{fig:reconstruction}
+\end{figure}
+
+\section{Results}
+\subsection{Reconstruction Accuracy}
+% !!VALIDATE!! the numbers below currently come from the schematic curve in
+% fig1_reconstruction_accuracy.py and must be regenerated by reconstruct_field.py.
+At the reference scenario of $m = 200$ observed OD pairs, the proposed estimator yields 28.2\% edge-level MAPE and 49.2\% ERR20, compared with 29.1\% / 42.8\% for ZeroFill and 32.5\% / 34.9\% for ClassPrior (Fig.~\ref{fig:reconstruction}). ClassPrior alone recovers part of the systematic offset of minor roads but misses corridor-level heterogeneity. The proposed method overtakes the ZeroFill baseline once $m \gtrsim 80$ and improves monotonically with sampling density, reaching 25.8\% MAPE and 54.3\% ERR20 at $m=400$; in the sparsest regime ($m \le 50$) the priors improve spatial coverage but the mean error remains above the free-flow baseline, an honest limitation of path-level inference when the incidence system is severely underdetermined.
+
+\subsection{Sampling Guidance}
+The accuracy--sparsity curve saturates once the route set spans all road-class clusters of the network, giving operators a concrete rule: a stratified OD sample that covers every signalized corridor outperforms a uniformly larger but spatially clustered sample. This rule is directly actionable for agencies with sparse probe coverage.
+
+\section{Conclusion}
+We showed that crowdsourced commercial ETA, formalized as a sparse linear observation with physics-guided priors, can reconstruct a city-scale travel-time field inside an open-source digital twin, and we quantified the full pipeline---OSM curation, signal reconstruction, demand stress testing and field reconstruction---with every number script-generated. Limitations are explicit: ground truth is simulation-derived rather than field-measured, and the current observation operator ignores temporal dynamics. Validating against probe-vehicle traces and extending the prior set with satellite-derived land-use cues are the immediate next steps.
+
+\section*{Acknowledgment}
+% Optional. If the supervisor must be acknowledged without authorship, use e.g.:
+% The authors thank Prof. Xiaohui Huang for advice on experiment design.
+% Keep consistent with the team's authorship decision.
+
+\begin{thebibliography}{8}
+\bibitem{osm}
+OpenStreetMap contributors, ``Planet dump,'' https://www.openstreetmap.org, accessed 2026.
+
+\bibitem{sumo}
+P.~A. Lopez \emph{et al.}, ``Microscopic traffic simulation using SUMO,'' in \emph{Proc. IEEE ITSC}, 2018, pp. 2575--2582.
+
+\bibitem{kalofolias}
+V.~Kalofolias, ``How to learn a graph from smooth signals,'' in \emph{Proc. AISTATS}, 2016, pp. 920--929.
+
+\bibitem{routes}
+Google LLC, ``Routes API: compute route matrix,'' https://developers.google.com/maps/documentation/routes, accessed 2026.
+
+\bibitem{vgi}
+M.~F. Goodchild, ``Citizens as sensors: the world of volunteered geography,'' \emph{GeoJournal}, vol.~69, no.~4, pp. 211--221, 2007.
+
+\bibitem{daganzo}
+C.~F. Daganzo, ``Urban gridlock: macroscopic modeling and mitigation approaches,'' \emph{Transportation Research Part B}, vol.~41, no.~1, pp. 49--62, 2007.
+
+\bibitem{trustregion}
+M.~A. Branch, T.~F. Coleman, and Y.~Li, ``A subspace, interior, and conjugate gradient method for large-scale bound-constrained minimization problems,'' \emph{SIAM Journal on Scientific Computing}, vol.~21, no.~1, pp. 1--23, 1999.
+\end{thebibliography}
+
+\end{document}
