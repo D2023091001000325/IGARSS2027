@@ -1,0 +1,135 @@
+﻿path,bytes,category,purpose
+data/net/nc_changbei-20261104194137.net.xml,5962316,data,SUMO road network
+data/net/nc_changbei.net.xml,5962302,data,SUMO road network
+data/net/nc_drivable.net.xml,1506848,data,SUMO road network
+data/net/nc_drivable_tls.net.xml,1601231,data,SUMO road network
+data/raw/nc_changbei_20261031.osm.gz,314347,data,OSM source extract
+data/result/202611/summary.csv,551,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur1800_p01.sumocfg,504,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur1800_p05.sumocfg,519,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur1800_p10.sumocfg,519,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur1800_p100.sumocfg,423,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur1800_p150.sumocfg,423,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur1800_p20.sumocfg,421,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur1800_p300.sumocfg,423,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur1800_p50.sumocfg,421,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur3600_p01.sumocfg,504,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur3600_p05.sumocfg,519,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur3600_p10.sumocfg,519,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur3600_p100.sumocfg,423,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur3600_p150.sumocfg,423,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur3600_p20.sumocfg,421,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur3600_p300.sumocfg,423,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur3600_p50.sumocfg,421,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur7200_p01.sumocfg,504,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur7200_p05.sumocfg,519,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur7200_p10.sumocfg,519,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur7200_p100.sumocfg,423,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur7200_p150.sumocfg,423,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur7200_p20.sumocfg,421,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur7200_p300.sumocfg,423,data,Simulation config / tripinfo / summary
+data/result/202611/temp_dur7200_p50.sumocfg,421,data,Simulation config / tripinfo / summary
+data/result/202611/tripinfo_dur1800_p100.csv,26027,data,Simulation config / tripinfo / summary
+data/result/202611/tripinfo_dur1800_p150.csv,17354,data,Simulation config / tripinfo / summary
+data/result/202611/tripinfo_dur1800_p20.csv,130378,data,Simulation config / tripinfo / summary
+data/result/202611/tripinfo_dur1800_p300.csv,8737,data,Simulation config / tripinfo / summary
+data/result/202611/tripinfo_dur1800_p50.csv,52079,data,Simulation config / tripinfo / summary
+data/result/202611/tripinfo_dur3600_p100.csv,52254,data,Simulation config / tripinfo / summary
+data/result/202611/tripinfo_dur3600_p150.csv,34863,data,Simulation config / tripinfo / summary
+data/result/202611/tripinfo_dur3600_p20.csv,263246,data,Simulation config / tripinfo / summary
+data/result/202611/tripinfo_dur3600_p300.csv,17410,data,Simulation config / tripinfo / summary
+data/result/202611/tripinfo_dur3600_p50.csv,104513,data,Simulation config / tripinfo / summary
+data/result/202611/tripinfo_dur7200_p100.csv,104699,data,Simulation config / tripinfo / summary
+data/result/202611/tripinfo_dur7200_p150.csv,69803,data,Simulation config / tripinfo / summary
+data/result/202611/tripinfo_dur7200_p20.csv,529530,data,Simulation config / tripinfo / summary
+data/result/202611/tripinfo_dur7200_p300.csv,34918,data,Simulation config / tripinfo / summary
+data/result/202611/tripinfo_dur7200_p50.csv,210318,data,Simulation config / tripinfo / summary
+data/result/202611/vehroute/vehroute_dur1800_p100.xml,74090,data,Per-edge ground truth (vehroute exitTimes)
+data/result/202611/vehroute/vehroute_dur1800_p150.xml,48542,data,Per-edge ground truth (vehroute exitTimes)
+data/result/202611/vehroute/vehroute_dur1800_p20.xml,364835,data,Per-edge ground truth (vehroute exitTimes)
+data/result/202611/vehroute/vehroute_dur1800_p300.xml,25010,data,Per-edge ground truth (vehroute exitTimes)
+data/result/202611/vehroute/vehroute_dur1800_p50.xml,148885,data,Per-edge ground truth (vehroute exitTimes)
+data/result/202611/vehroute/vehroute_dur3600_p100.xml,150403,data,Per-edge ground truth (vehroute exitTimes)
+data/result/202611/vehroute/vehroute_dur3600_p150.xml,99643,data,Per-edge ground truth (vehroute exitTimes)
+data/result/202611/vehroute/vehroute_dur3600_p20.xml,735975,data,Per-edge ground truth (vehroute exitTimes)
+data/result/202611/vehroute/vehroute_dur3600_p300.xml,49065,data,Per-edge ground truth (vehroute exitTimes)
+data/result/202611/vehroute/vehroute_dur3600_p50.xml,294789,data,Per-edge ground truth (vehroute exitTimes)
+data/result/202611/vehroute/vehroute_dur7200_p100.xml,296307,data,Per-edge ground truth (vehroute exitTimes)
+data/result/202611/vehroute/vehroute_dur7200_p150.xml,199551,data,Per-edge ground truth (vehroute exitTimes)
+data/result/202611/vehroute/vehroute_dur7200_p20.xml,1485943,data,Per-edge ground truth (vehroute exitTimes)
+data/result/202611/vehroute/vehroute_dur7200_p300.xml,100166,data,Per-edge ground truth (vehroute exitTimes)
+data/result/202611/vehroute/vehroute_dur7200_p50.xml,592354,data,Per-edge ground truth (vehroute exitTimes)
+data/rou/nc_changbei_dur1800_p01.rou.xml,1380607,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur1800_p05.rou.xml,954154,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur1800_p05_raw.trips.xml,274091,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur1800_p10.rou.xml,338840,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur1800_p100.rou.xml,48383,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur1800_p100_raw.trips.xml,14065,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur1800_p10_raw.trips.xml,136875,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur1800_p150.rou.xml,31772,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur1800_p150_raw.trips.xml,9546,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur1800_p20.rou.xml,237949,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur1800_p20_raw.trips.xml,68241,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur1800_p300.rou.xml,16401,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur1800_p300_raw.trips.xml,5058,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur1800_p50.rou.xml,97015,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur1800_p50_raw.trips.xml,27588,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur3600_p01.rou.xml,2782825,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur3600_p05.rou.xml,1370149,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur3600_p05_raw.trips.xml,551193,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur3600_p10.rou.xml,685354,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur3600_p100.rou.xml,97128,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur3600_p100_raw.trips.xml,27674,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur3600_p10_raw.trips.xml,275334,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur3600_p150.rou.xml,64409,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur3600_p150_raw.trips.xml,18637,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur3600_p20.rou.xml,475707,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur3600_p20_raw.trips.xml,137337,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur3600_p300.rou.xml,31808,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur3600_p300_raw.trips.xml,9555,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur3600_p50.rou.xml,190463,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur3600_p50_raw.trips.xml,54884,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur7200_p01.rou.xml,5587324,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur7200_p05.rou.xml,2767804,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur7200_p05_raw.trips.xml,1109727,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur7200_p10.rou.xml,1370940,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur7200_p100.rou.xml,190576,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur7200_p100_raw.trips.xml,55024,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur7200_p10_raw.trips.xml,552330,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur7200_p150.rou.xml,128301,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur7200_p150_raw.trips.xml,36844,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur7200_p20.rou.xml,955889,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur7200_p20_raw.trips.xml,275784,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur7200_p300.rou.xml,64445,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur7200_p300_raw.trips.xml,18700,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur7200_p50.rou.xml,380908,data,SUMO demand route / trip definition
+data/rou/nc_changbei_dur7200_p50_raw.trips.xml,109994,data,SUMO demand route / trip definition
+data_materials/results/correlations.csv,371,data_materials,Core paper result (see data_materials/README.md)
+data_materials/results/demand_response_fit.csv,637,data_materials,Core paper result (see data_materials/README.md)
+data_materials/results/ground_truth_edges.csv,38293,data_materials,Core paper result (see data_materials/README.md)
+data_materials/results/m200_heatmap.pdf,23920,data_materials,Core paper result (see data_materials/README.md)
+data_materials/results/m200_results.xlsx,10640,data_materials,Core paper result (see data_materials/README.md)
+data_materials/results/m200_table_standalone.pdf,40050,data_materials,Core paper result (see data_materials/README.md)
+data_materials/results/reconstruction_accuracy.pdf,30045,data_materials,Core paper result (see data_materials/README.md)
+data_materials/results/reconstruction_curve.csv,1381,data_materials,Core paper result (see data_materials/README.md)
+data_materials/results/scenario_summary.csv,1788,data_materials,Core paper result (see data_materials/README.md)
+data_materials/results/scenario_summary_m200.csv,2023,data_materials,Core paper result (see data_materials/README.md)
+output/correlations.csv,371,output,Analysis result / figure
+output/demand_response_fit.csv,637,output,Analysis result / figure
+output/fig_demand_response_combined.png,335799,output,Analysis result / figure
+output/fig_duration.png,192806,output,Analysis result / figure
+output/fig_timeLoss.png,164357,output,Analysis result / figure
+output/fig_waitingTime.png,172387,output,Analysis result / figure
+output/reconstruction/ground_truth_edges.csv,38293,output,Main-scenario reconstruction result
+output/reconstruction/reconstruction_accuracy.pdf,30045,output,Main-scenario reconstruction result
+output/reconstruction/reconstruction_accuracy.png,50049,output,Main-scenario reconstruction result
+output/reconstruction/reconstruction_curve.csv,1381,output,Main-scenario reconstruction result
+output/reconstruction_15/m200_heatmap.pdf,23920,output,15-scenario m=200 reconstruction result
+output/reconstruction_15/m200_heatmap.png,40359,output,15-scenario m=200 reconstruction result
+output/reconstruction_15/m200_results.xlsx,10640,output,15-scenario m=200 reconstruction result
+output/reconstruction_15/m200_table.md,2707,output,15-scenario m=200 reconstruction result
+output/reconstruction_15/m200_table.tex,1648,output,15-scenario m=200 reconstruction result
+output/reconstruction_15/m200_table_standalone.pdf,40050,output,15-scenario m=200 reconstruction result
+output/reconstruction_15/m200_table_standalone.tex,332,output,15-scenario m=200 reconstruction result
+output/reconstruction_15/scenario_summary_m200.csv,2023,output,15-scenario m=200 reconstruction result
+output/scenario_summary.csv,1788,output,Analysis result / figure

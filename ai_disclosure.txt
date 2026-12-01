@@ -1,0 +1,31 @@
+AI USE DISCLOSURE — IGARSS 2027
+================================
+
+[可直接粘贴到投稿系统 / 论文致谢的英文文本]
+
+During the preparation of this manuscript, the authors used WorkBuddy AI for
+language polishing and Python code-generation assistance. All numerical results
+were generated and verified by the authors using SUMO and the scripts archived at
+https://github.com/D2023091001000325/IGARSS2027. The authors reviewed and edited
+all AI-assisted text and code, take full responsibility for the content, and
+confirm that no AI tool is listed as an author.
+
+---------------------------------------------------------------------
+
+[系统字数受限时的简短版]
+
+AI tool (WorkBuddy) was used for language polishing and code-generation
+assistance only. All results were generated and verified by the authors using
+archived scripts; the authors reviewed all AI-assisted content and take full
+responsibility. No AI tool is listed as an author.
+
+---------------------------------------------------------------------
+
+中文说明（不要粘贴到英文投稿系统）：
+
+- 工具：WorkBuddy AI 助手。
+- 用途：英文语言润色、Python 数据分析和绘图代码生成辅助。
+- 数据真实性：所有论文数字均由 SUMO 仿真 + 本仓库脚本实际计算，作者负责复核。
+- 责任声明：作者对论文全部内容负全责；AI 工具不是作者，也不参与署名。
+- 政策依据：IGARSS 2027 官网明确声明严格遵循 IEEE Conference Submission
+  Policies 中关于 AI-generated content 的披露要求。

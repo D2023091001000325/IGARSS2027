@@ -1,0 +1,7 @@
+﻿metric,method,r,p_value,n
+Trip duration (s),pearson,-0.4038,0.13554789513535848,15
+Trip duration (s),spearman,-0.5128,0.05061132081668601,15
+Waiting time (s),pearson,-0.4545,0.08874018228157093,15
+Waiting time (s),spearman,-0.3382,0.21754165028081945,15
+Time loss (s),pearson,-0.5016,0.05676301243642368,15
+Time loss (s),spearman,-0.4255,0.11380100835183453,15

@@ -17,14 +17,21 @@ Deadline: **11 January 2027, 23:59 AoE**.
 ├── abstract.md                     # 500-word English abstract (source of truth)
 ├── check_abstract.py               # word-count validator (400-600)
 ├── submission_guide.md             # verified IGARSS 2027 rules & constraints
+├── submission_note.md              # Chinese submission walkthrough (team-facing)
+├── ai_disclosure.txt               # copy-ready AI-use disclosure (English + Chinese notes)
 ├── manuscript_plan.md              # abstract-to-full-text sentence mapping
 ├── team_invitation_and_roles.md    # invitation messages + 3/4/5-person splits + timeline
 ├── data_integrity_report.md        # READ FIRST: data-authenticity findings
-├── data/                           # RAW SUMO INPUTS (41 MB, self-contained)
+├── SUBMISSION_CHECKLIST.md         # final pre-submit checklist (manual + verified)
+├── data/                           # RAW SUMO INPUTS (44 MB, self-contained)
 │   ├── net/                        # 4 road networks (full OSM + 610-edge curated twin)
 │   ├── raw/                        # source OSM extract (.osm.gz)
 │   ├── rou/                        # 15 scenarios: .rou.xml + _raw.trips.xml
 │   └── result/202611/              # 15 tripinfo CSVs + 24 sumocfg + 15 vehroute truths
+├── data_materials/                 # data-material navigation + core paper results
+│   ├── README.md                   # what is where; how to use each dataset
+│   ├── MANIFEST.csv                # full file inventory (134 files, path/size/purpose)
+│   └── results/                    # core CSVs, Excel, table/heatmap PDFs
 ├── batch_reconstruction_15.py      # batch reconstruction over all 15 scenarios
 ├── make_m200_table.py              # render the m=200 summary table (MD + LaTeX)
 ├── plot_m200_heatmap.py            # MAPE / ERR20 heatmaps over the 15-scenario grid
@@ -57,6 +64,11 @@ Deadline: **11 January 2027, 23:59 AoE**.
 cross-scenario findings; it is already included in `latex/full_paper.tex`
 (Section IV, "Cross-Scenario Behavior") together with `latex/m200_table.tex`.
 Regenerate the workbook with `python export_m200_excel.py`.
+
+**Submission quick links:** [`submission_note.md`](submission_note.md) (Chinese
+walkthrough), [`ai_disclosure.txt`](ai_disclosure.txt) (copy-ready English AI
+disclosure), [`SUBMISSION_CHECKLIST.md`](SUBMISSION_CHECKLIST.md) (pre-submit
+checks), and [`data_materials/`](data_materials/) (data inventory + core results).
 
 ---
 
