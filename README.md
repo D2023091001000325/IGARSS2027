@@ -24,7 +24,10 @@ Deadline: **11 January 2027, 23:59 AoE**.
 │   ├── net/                        # 4 road networks (full OSM + 610-edge curated twin)
 │   ├── raw/                        # source OSM extract (.osm.gz)
 │   ├── rou/                        # 15 scenarios: .rou.xml + _raw.trips.xml
-│   └── result/202611/              # 15 tripinfo CSVs + 24 sumocfg + vehroute truth
+│   └── result/202611/              # 15 tripinfo CSVs + 24 sumocfg + 15 vehroute truths
+├── batch_reconstruction_15.py      # batch reconstruction over all 15 scenarios
+├── make_m200_table.py              # render the m=200 summary table (MD + LaTeX)
+├── plot_m200_heatmap.py            # MAPE / ERR20 heatmaps over the 15-scenario grid
 ├── analyze_experiments.py          # 15-scenario SUMO tripinfo analysis + correlations
 ├── plot_figures.py                 # reproduce demand-response figures
 ├── reconstruct_field.py            # REAL reconstruction experiment (replaces schematic fig1)
@@ -38,10 +41,14 @@ Deadline: **11 January 2027, 23:59 AoE**.
     ├── correlations.csv            # Pearson & Spearman, horizon-stratified
     ├── demand_response_fit.csv     # piecewise-linear fit results
     ├── fig_*.png                   # demand-response figures
-    └── reconstruction/             # REAL per-edge reconstruction outputs
-        ├── reconstruction_curve.csv    # MAPE / ERR20 vs number of OD pairs
-        ├── reconstruction_accuracy.{png,pdf}
-        └── ground_truth_edges.csv      # per-edge tau_free / tau_true / class
+    ├── reconstruction/             # REAL per-edge reconstruction outputs (dur3600_p20)
+    │   ├── reconstruction_curve.csv    # MAPE / ERR20 vs number of OD pairs
+    │   ├── reconstruction_accuracy.{png,pdf}
+    │   └── ground_truth_edges.csv      # per-edge tau_free / tau_true / class
+    └── reconstruction_15/          # 15-scenario m=200 summary
+        ├── scenario_summary_m200.csv   # full table, all methods + std
+        ├── m200_table.{md,tex}         # ready-to-paste summary table
+        └── m200_heatmap.{png,pdf}      # MAPE / ERR20 heatmaps
 ```
 
 ---
@@ -66,6 +73,13 @@ Ground truth: per-edge median travel time from real SUMO `vehroute` exit times
 that truth with 2% path-level Gaussian noise, because commercial-map ETA logs
 are not available. This is stated explicitly in the manuscript. See
 `data_integrity_report.md` for full details.
+
+The same experiment was repeated across all 15 scenarios (`output/reconstruction_15/`).
+Proposed MAPE ranges from **27.25% (120 min, 1800 veh/h)** to **41.70% (30 min, 120 veh/h)**,
+and ERR20 from **50.21%** to **25.43%**. Accuracy improves with both demand and
+simulation horizon because more vehicles cover more edges (up to 536/610). Five
+low-demand scenarios have fewer than 200 vehicles; OD pairs there are sampled
+with replacement and flagged with `*` in the table.
 
 **Do not revert the numbers to the schematic curve.**
 

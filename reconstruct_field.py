@@ -240,9 +240,12 @@ def sample_observations(net, tau_true, routes, m, rng, eta_noise):
     n = net["n"]
     tau_free = net["tau_free"]
     usable = [seq for _, seq in routes if len(seq) >= 3]
-    if len(usable) < m:
-        raise ValueError(f"Only {len(usable)} usable routes, cannot sample m={m}")
-    picks = [usable[i] for i in rng.choice(len(usable), size=m, replace=False)]
+    if len(usable) < 2:
+        raise ValueError(f"Only {len(usable)} usable routes, cannot build an observation matrix")
+    # Low-demand scenarios may have fewer vehicles than m. Sample with
+    # replacement there and report the duplication in the output table.
+    replace = len(usable) < m
+    picks = [usable[i] for i in rng.choice(len(usable), size=m, replace=replace)]
     H = np.zeros((m, n), dtype=float)
     y = np.zeros(m, dtype=float)
     for j, seq in enumerate(picks):
